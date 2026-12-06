@@ -216,6 +216,15 @@ resource "aws_security_group_rule" "vpn" {
   security_group_id = module.vpn_sg.sg_id
 }
 
+resource "aws_security_group_rule" "vpn_udp" {
+  type              = "ingress"
+  from_port         = 1194
+  to_port           = 1194
+  protocol          = "udp"
+  cidr_blocks       = ["${chomp(data.http.my_public_ip.response_body)}/32"]
+  security_group_id = module.vpn_sg.sg_id
+}
+
 resource "aws_security_group_rule" "mongodb_catalogue" {
   type              = "ingress"
   from_port         = 27017
