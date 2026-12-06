@@ -27,21 +27,15 @@ resource "aws_lb_listener" "http" {
   }
 }
 
-module "records" {
-  source  = "terraform-aws-modules/route53/aws//modules/records"
-  version = "~> 2.0"
-
-  zone_name = var.zone_name
-
-  records = [
-    {
-      name    = "*.app-${var.common_tags.env}"
-      type    = "A"
-      alias   = {
-        name    = aws_lb.app_alb.dns_name
-        zone_id = aws_lb.app_alb.zone_id
-      }
-    }
-  ]
+resource "aws_route53_record" "app_lb" {
+  zone_id = var.zone_id
+  name    = "*.app-${var.common_tags.env}"
+  type    = "A"
+  alias {
+    name                   = aws_lb.app_lb.dns_name
+    zone_id                = aws_lb.app_lb.zone_id 
+    evaluate_target_health = true
+  }
 }
+
 
