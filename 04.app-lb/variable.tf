@@ -3,12 +3,13 @@ variable "project_name" {
     default = "Roboshop"
 }
 variable "Environment" {
-    default = "dev"
+    default = "DEV"
 }
 variable "common_tags"{ 
     default = {
         terraform = true
         Component = "app-lb"
+        env = "dev"
 
     }
 }
