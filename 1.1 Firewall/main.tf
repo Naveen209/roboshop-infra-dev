@@ -1,5 +1,5 @@
 module "vpn_sg" {
-  source = "https://github.com/Naveen209/terraform-aws-security-group-.git"
+  source = "../../terrform-aws-security-group"
   project_name = var.project_name
   sg_name = "${var.project_name}-vpn-${var.Environment}"
   sg_description = "Allowing all ports from my home IP"
