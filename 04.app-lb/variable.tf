@@ -3,7 +3,7 @@ variable "project_name" {
     default = "Roboshop"
 }
 variable "Environment" {
-    default = "DEV"
+    default = "dev"
 }
 variable "common_tags"{ 
     default = {
