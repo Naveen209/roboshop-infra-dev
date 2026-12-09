@@ -17,7 +17,7 @@ module "mongodb_instance" {
 
 resource "aws_route53_record" "mongodb" {
   zone_id = var.zone_id
-  name    = "mongodb"
+  name    = "${var.common_tags.component}"-"${var.common_tags.env}"
   type    = "A"
   ttl     = 300
   records = [module.mongodb_instance.private_ip]

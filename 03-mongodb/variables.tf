@@ -8,6 +8,7 @@ variable "common_tags"{
     default = {
         terraform = true
         component = "mongodb"
+        env = "dev"
     }
 }
 
