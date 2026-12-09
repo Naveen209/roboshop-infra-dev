@@ -9,7 +9,7 @@ terraform {
 terraform {
   backend "s3" {
     bucket = "naveen-roboshop-terraform-state"
-    key    = "mongodb/terraform.tfstate"
+    key    = "dev/mongodb/terraform.tfstate"
     region = "us-east-1"
     use_lockfile = true
   }
